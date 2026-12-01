@@ -148,3 +148,9 @@ dependencies {
     androidTestImplementation 'androidx.test:core-ktx:1.6.1'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
 }
+
+// Dịch Game: chạy test tự động trên đúng bản phát hành (R8 bật), ký tạm bằng khoá debug
+if(project.hasProperty("dichTestRelease")) {
+    android.buildTypes.release.signingConfig = android.signingConfigs.debug
+    android.testBuildType = "release"
+}

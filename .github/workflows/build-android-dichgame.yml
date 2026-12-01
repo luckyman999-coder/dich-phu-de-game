@@ -82,6 +82,23 @@ jobs:
             echo "::warning::${line}"
           done
 
+      - name: Build gói Google Play (.aab, chưa ký)
+        working-directory: android
+        run: |
+          ./gradlew --no-daemon bundleRelease
+          mkdir -p ../out-play
+          cp app/build/outputs/bundle/release/*.aab ../out-play/Dich-Game-GooglePlay-chua-ky.aab
+
+      - name: Đăng gói .aab (Release "goi-google-play")
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: goi-google-play
+          name: Gói Google Play chưa ký
+          prerelease: true
+          make_latest: false
+          body: File .aab bản phát hành, chưa ký. Ký bằng khoá upload của chủ app trước khi nộp Play Console.
+          files: out-play/Dich-Game-GooglePlay-chua-ky.aab
+
       - name: Đổi tên APK
         run: |
           mkdir -p out
