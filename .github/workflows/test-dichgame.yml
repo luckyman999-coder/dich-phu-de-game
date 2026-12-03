@@ -13,8 +13,8 @@ jobs:
   tv:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: '17' }
       - name: Bật KVM
         run: |
@@ -44,7 +44,7 @@ jobs:
           cp tv-test.txt ketqua/ 2>/dev/null || true
           find ketqua -name "*.png" -exec mv {} ketqua/ \; 2>/dev/null || true
           ls -la ketqua
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         if: always()
         with:
           tag_name: anh-test
@@ -60,11 +60,11 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { submodules: recursive }
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: '17' }
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with: { python-version: '3.12' }
       - name: protoc + Python cho nanopb
         run: |
@@ -103,7 +103,7 @@ jobs:
           find shots -name "*.png" -exec cp {} ketqua/ \; 2>/dev/null || true
           cp phone-test.txt phone-logcat.txt ketqua/ 2>/dev/null || true
           ls -la ketqua
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         if: always()
         with:
           tag_name: anh-test
